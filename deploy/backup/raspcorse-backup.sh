@@ -28,7 +28,7 @@ OUT="$BACKUP_DIR/raspcorse-config-$STAMP.tar.gz"
 mkdir -p "$BACKUP_DIR"
 
 # Ne retenir que les chemins réellement présents (robustesse aux évolutions de stack)
-SSD_CANDIDATES=(homeassistant mosquitto/config mosquitto/data eufy-security-ws socket-proxy hermes homeport homeport-data)
+SSD_CANDIDATES=(homeassistant zigbee2mqtt mosquitto/config mosquitto/data eufy-security-ws socket-proxy hermes homeport homeport-data gestloc/data/backups gestloc/docker-compose.yml gestloc/.env)
 ROOT_CANDIDATES=(etc/homeport var/lib/homeport)
 SSD_ITEMS=(); for p in "${SSD_CANDIDATES[@]}"; do [ -e "/mnt/ssd/$p" ] && SSD_ITEMS+=("$p"); done
 ROOT_ITEMS=(); for p in "${ROOT_CANDIDATES[@]}"; do [ -e "/$p" ] && ROOT_ITEMS+=("$p"); done
@@ -41,7 +41,7 @@ tar czf "$OUT" \
   --exclude="homeassistant/config/home-assistant.log*" \
   --exclude="homeassistant/config/tts" \
   --exclude="homeassistant/config/deps" \
-  --exclude="zigbee2mqtt/log" \
+  --exclude="zigbee2mqtt/data/log" \
   -C /mnt/ssd "${SSD_ITEMS[@]}" \
   $( [ ${#ROOT_ITEMS[@]} -gt 0 ] && echo -C / "${ROOT_ITEMS[@]}" )
 rc=$?
